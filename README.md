@@ -35,7 +35,7 @@ Con el broker prendido y las credenciales correctas, la respuesta es `{"status":
 | `RABBITMQ_MANAGEMENT_URL` | HTTP API del Management. En local, `http://127.0.0.1:15672`. El listado de colas sale de ahí. |
 | `RABBITMQ_USER` | Usuario de RabbitMQ. |
 | `RABBITMQ_PASSWORD` | Password. Si tiene `$`, en el `.env` va como `$$`. |
-| `INTERNAL_TOKEN` | Token compartido con el BFF (`X-Internal-Token`). Sin él, `/api/mq/**` responde **401**. |
+| `EDGE_IDENTITY_REQUIRED` / `BFF_JWKS_URL` | EP3.5-07: exige el `Authorization: Bearer` firmado por el BFF (audiencia `mq-admin`) y toma `X-User-*` del claim. Sin token válido, 401. `BFF_JWKS_URL` por defecto `http://bff:8080/internal/jwks.json`. Solo local: `EDGE_IDENTITY_REQUIRED=false` |
 | `KAFKA_BOOTSTRAP_SERVERS` | Brokers de Kafka para `audit.timeline`. En local, `localhost:9092`. |
 
 Los mismos datos de Rabbit están en `barriodigital-infra/mq/.env`. Este servicio no ve el JWT: lo llama el BFF. Orden de seguridad: **401** token interno → **403** rol Admin.

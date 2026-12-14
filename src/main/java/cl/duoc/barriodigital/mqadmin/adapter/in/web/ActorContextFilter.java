@@ -16,7 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
  * Tras token y Admin, guarda el actor de auditoría.
- * No se ejecuta si {@link InternalTokenFilter} o {@link AdminGateFilter} ya cortaron.
+ * No se ejecuta si {@code ServiceIdentityFilter} o {@link AdminGateFilter} ya cortaron.
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 10)

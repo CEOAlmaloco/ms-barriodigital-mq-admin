@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Comprueba el rol Admin antes de leer el cuerpo (después de {@link InternalTokenFilter}).
+ * Comprueba el rol Admin antes de leer el cuerpo (después de {@code ServiceIdentityFilter}).
  * Si no es Admin, responde 403 y no interpreta el JSON: un cuerpo inválido sin Admin es 403, no 400.
  */
 @Component
