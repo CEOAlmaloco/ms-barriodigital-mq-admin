@@ -5,7 +5,7 @@ import cl.duoc.barriodigital.mqadmin.domain.BindingDeclaration;
 import cl.duoc.barriodigital.mqadmin.domain.ResourceNotFoundException;
 import cl.duoc.barriodigital.mqadmin.adapter.in.web.dto.ExchangeView;
 import cl.duoc.barriodigital.mqadmin.adapter.in.web.dto.QueueView;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;

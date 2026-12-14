@@ -5,7 +5,8 @@ import cl.duoc.barriodigital.mqadmin.domain.BindingDeclaration;
 import cl.duoc.barriodigital.mqadmin.domain.ResourceNotFoundException;
 import cl.duoc.barriodigital.mqadmin.adapter.in.web.dto.ExchangeView;
 import cl.duoc.barriodigital.mqadmin.adapter.in.web.dto.QueueView;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -37,7 +38,7 @@ class RabbitManagementClientTest {
         String json = """
                 {"name":"q.cmd.email","messages":3,"messages_ready":2,"messages_unacknowledged":1,"consumers":1,"durable":true,"state":"running","memory":4096,"message_stats":{"publish_details":{"rate":1.5},"deliver_get_details":{"rate":1.0},"ack_details":{"rate":0.5}},"arguments":{"x-message-ttl":60000,"x-dead-letter-exchange":"cmd.dead.dlx","x-dead-letter-routing-key":"email.dead"}}
                 """;
-        QueueView view = RabbitManagementClient.toView(new ObjectMapper().readTree(json));
+        QueueView view = RabbitManagementClient.toView(JsonMapper.builder().build().readTree(json));
         assertEquals("q.cmd.email", view.name());
         assertEquals(3, view.messages());
         assertEquals(2, view.messagesReady());
