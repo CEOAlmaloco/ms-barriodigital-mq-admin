@@ -7,7 +7,7 @@ import cl.duoc.barriodigital.mqadmin.domain.ConfigurationConflictException;
 import cl.duoc.barriodigital.mqadmin.domain.InvalidArgumentException;
 import cl.duoc.barriodigital.mqadmin.domain.ProtectedResourceException;
 import cl.duoc.barriodigital.mqadmin.domain.ResourceNotFoundException;
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.InvalidFormatException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -69,7 +69,7 @@ public class MqExceptionHandler {
         Throwable current = ex;
         while (current != null) {
             if (current instanceof InvalidFormatException invalid && !invalid.getPath().isEmpty()) {
-                String field = invalid.getPath().get(invalid.getPath().size() - 1).getFieldName();
+                String field = invalid.getPath().get(invalid.getPath().size() - 1).getPropertyName();
                 if ("ttl".equals(field)) {
                     return MqNames.TTL;
                 }

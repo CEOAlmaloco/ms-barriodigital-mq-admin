@@ -142,7 +142,7 @@ public class RabbitAdminService {
         if (info == null) {
             throw new ResourceNotFoundException("La cola no existe");
         }
-        return new QueueStatus(info.getName(), info.getMessageCount(), info.getConsumerCount());
+        return new QueueStatus(info.getName(), (int) Math.min(info.getMessageCount(), Integer.MAX_VALUE), info.getConsumerCount());
     }
 
     /** Cuando falla un binding, distingue "La cola no existe" de "El exchange no existe". */
