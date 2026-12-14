@@ -3,7 +3,6 @@ package cl.duoc.barriodigital.mqadmin.adapter.in.web;
 import cl.duoc.barriodigital.mqadmin.adapter.in.web.dto.ExchangeView;
 import cl.duoc.barriodigital.mqadmin.adapter.in.web.dto.QueueView;
 
-import cl.duoc.barriodigital.mqadmin.infrastructure.config.InternalTokenProperties;
 import cl.duoc.barriodigital.mqadmin.infrastructure.config.MqProtectionProperties;
 import cl.duoc.barriodigital.mqadmin.domain.BindingDeclaration;
 import cl.duoc.barriodigital.mqadmin.domain.ExchangeDeclaration;
@@ -35,7 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(controllers = {ExchangeController.class, BindingController.class})
 @AutoConfigureMockMvc(addFilters = false)
-@Import({ExchangeHttpService.class, BindingHttpService.class, MqExceptionHandler.class, InternalTokenProperties.class})
+@Import({ExchangeHttpService.class, BindingHttpService.class, MqExceptionHandler.class})
 class ExchangeBindingControllerTest {
 
     @Autowired
